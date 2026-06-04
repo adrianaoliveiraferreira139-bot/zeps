@@ -1,0 +1,11 @@
+# SQLite Migration
+
+O projeto será migrado para usar SQLite como banco de dados relacional centralizado.
+
+- Usuários, mensagens, status, perfis, contatos e stories serão tabelas.
+- APIs REST serão adaptadas para usar SQLite.
+- O arquivo database.sqlite3 será criado automaticamente.
+
+Dependência necessária: `npm install sqlite3`
+
+Scripts e modelos serão criados a seguir.

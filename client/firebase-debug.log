@@ -1,0 +1,29 @@
+[debug] [2026-06-04T17:16:23.813Z] ----------------------------------------------------------------------
+[debug] [2026-06-04T17:16:23.817Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\HIAGO\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init hosting
+[debug] [2026-06-04T17:16:23.817Z] CLI Version:   15.4.0
+[debug] [2026-06-04T17:16:23.818Z] Platform:      win32
+[debug] [2026-06-04T17:16:23.818Z] Node Version:  v22.18.0
+[debug] [2026-06-04T17:16:23.818Z] Time:          Thu Jun 04 2026 14:16:23 GMT-0300 (Horário Padrão de Brasília)
+[debug] [2026-06-04T17:16:23.818Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  c:\Apps\ZEPS\client
+
+Before we get started, keep in mind:
+
+  * You are currently outside your home directory
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 

@@ -1,0 +1,53 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+/* Theme variables (ZEPS Modern theme) */
+:root {
+  --bg: #f5f7ff;
+  --surface: #ffffff;
+  --surface-soft: #eef2ff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #7C3AED;
+  --primary-dark: #22D3EE;
+  --primary-opaque-15: rgba(124, 58, 237, 0.16);
+  --primary-opaque-2: rgba(124, 58, 237, 0.02);
+  --primary-grad: linear-gradient(135deg, #7C3AED 0%, #22D3EE 100%);
+  --accent: #fb7185;
+  --accent-soft: rgba(251, 113, 133, 0.12);
+  --sent-msg-bg: #d4e6f1;
+  --received-msg-bg: #ffffff;
+}
+
+/* Scrollbar custom */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}

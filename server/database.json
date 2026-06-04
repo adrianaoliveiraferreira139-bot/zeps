@@ -1,0 +1,147 @@
+{
+  "users": [
+    {
+      "id": "1768252981897",
+      "name": "hiago cardoso costa",
+      "email": "djhiagocardoso30@gmail.com",
+      "password": "hiago1993",
+      "avatar": "👨‍💼",
+      "bio": "Ativo agora",
+      "photoUrl": null,
+      "accountType": "empresarial",
+      "createdAt": "2026-01-12T21:23:01.897Z"
+    },
+    {
+      "id": "1768739553878",
+      "name": "hiago1993",
+      "email": "djhiagocardoso29@gmail.com",
+      "password": "hiago1993",
+      "avatar": "👨‍💼",
+      "bio": "Ativo agora",
+      "phone": "",
+      "verified": true,
+      "photoUrl": null,
+      "accountType": "cliente",
+      "createdAt": "2026-01-18T12:32:33.878Z"
+    },
+    {
+      "id": "1780524822009",
+      "name": "Hiago Cardoso costa",
+      "email": "djhiagocardoso31@gmail.com",
+      "password": "Hiago1993",
+      "avatar": "👨‍💼",
+      "bio": "Ativo agora",
+      "phone": "",
+      "verified": true,
+      "photoUrl": null,
+      "accountType": "cliente",
+      "createdAt": "2026-06-03T22:13:42.009Z"
+    },
+    {
+      "id": "1780531884264",
+      "name": "adriana cardoso",
+      "email": "adrianaoliveiraferreira139@gmail.com",
+      "password": "adriana2000",
+      "avatar": "👨‍💼",
+      "bio": "Ativo agora",
+      "phone": "",
+      "verified": true,
+      "photoUrl": null,
+      "accountType": "empresarial",
+      "createdAt": "2026-06-04T00:11:24.264Z"
+    },
+    {
+      "id": "1780596637683",
+      "name": "Test User",
+      "email": "testuser1780596637608@example.com",
+      "password": "test1234",
+      "avatar": "👤",
+      "bio": "Ativo agora",
+      "phone": "",
+      "verified": true,
+      "photoUrl": null,
+      "accountType": "cliente",
+      "birthDate": null,
+      "avatarId": "1",
+      "avatarName": "default",
+      "businessProducts": [],
+      "stats": {
+        "messages": 0,
+        "followers": 0,
+        "sales": 0,
+        "products": 0
+      },
+      "createdAt": "2026-06-04T18:10:37.683Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "1768253160676",
+      "senderId": "mguvE2s4wydL2713AAAU",
+      "senderName": "hiago cardoso costa",
+      "senderAvatar": "👨‍💼",
+      "senderPhotoUrl": null,
+      "content": "jçljkgnlkghljgçqwergjçqfrg",
+      "timestamp": "2026-01-12T21:26:00.676Z",
+      "type": "text"
+    },
+    {
+      "id": "1768253161547",
+      "senderId": "mguvE2s4wydL2713AAAU",
+      "senderName": "hiago cardoso costa",
+      "senderAvatar": "👨‍💼",
+      "senderPhotoUrl": null,
+      "content": "rgçerkgqfg",
+      "timestamp": "2026-01-12T21:26:01.547Z",
+      "type": "text"
+    },
+    {
+      "id": "1768253162499",
+      "senderId": "mguvE2s4wydL2713AAAU",
+      "senderName": "hiago cardoso costa",
+      "senderAvatar": "👨‍💼",
+      "senderPhotoUrl": null,
+      "content": "rfghetkhlçteq~gh",
+      "timestamp": "2026-01-12T21:26:02.499Z",
+      "type": "text"
+    },
+    {
+      "id": "1768253163187",
+      "senderId": "mguvE2s4wydL2713AAAU",
+      "senderName": "hiago cardoso costa",
+      "senderAvatar": "👨‍💼",
+      "senderPhotoUrl": null,
+      "content": "gheçhleqt",
+      "timestamp": "2026-01-12T21:26:03.187Z",
+      "type": "text"
+    },
+    {
+      "id": "1780533995926",
+      "senderId": "1780531884264",
+      "receiverId": "1768252981897",
+      "senderName": "adriana cardoso",
+      "receiverName": "hiago cardoso costa",
+      "senderAvatar": "👨‍💼",
+      "receiverAvatar": "👨‍💼",
+      "content": "oi",
+      "mediaUrl": null,
+      "mediaType": null,
+      "fileName": null,
+      "fileSize": null,
+      "status": "sent",
+      "timestamp": "2026-06-04T00:46:35.926Z"
+    }
+  ],
+  "contacts": [],
+  "stories": [],
+  "sessions": [],
+  "reports": [
+    {
+      "id": "1780536893838",
+      "targetUserId": "123",
+      "reporterId": "local-reporter",
+      "reason": "teste-local",
+      "createdAt": "2026-06-04T01:34:53.838Z"
+    }
+  ]
+}

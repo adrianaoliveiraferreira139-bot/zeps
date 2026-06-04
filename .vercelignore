@@ -1,0 +1,8 @@
+node_modules/
+**/node_modules/
+database.sqlite3
+database.sqlite3.README.txt
+database.json
+*.md
+*.txt
+*.bat

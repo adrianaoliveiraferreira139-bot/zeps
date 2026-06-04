@@ -1,0 +1,160 @@
+/* ZEPS Logo Styling */
+
+.zeps-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zeps-logo-wrapper.small {
+  gap: 4px;
+}
+
+.zeps-logo-wrapper.medium {
+  gap: 8px;
+}
+
+.zeps-logo-wrapper.large {
+  gap: 12px;
+}
+
+.zeps-logo-wrapper.xlarge {
+  gap: 16px;
+}
+
+/* Logo Box */
+.zeps-logo-box {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #FF1B6D 0%, #FF9945 25%, #FFD700 50%, #00CED1 75%, #4169E1 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.zeps-logo-wrapper.small .zeps-logo-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.zeps-logo-wrapper.large .zeps-logo-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+}
+
+.zeps-logo-wrapper.xlarge .zeps-logo-box {
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+}
+
+.zeps-logo-box:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.zeps-logo-emoji {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zeps-logo-wrapper.small .zeps-logo-emoji {
+  font-size: 18px;
+}
+
+.zeps-logo-wrapper.large .zeps-logo-emoji {
+  font-size: 32px;
+}
+
+.zeps-logo-wrapper.xlarge .zeps-logo-emoji {
+  font-size: 48px;
+}
+
+.zeps-check {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, #7C3AED 0%, #22D3EE 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+.zeps-logo-wrapper.small .zeps-check {
+  width: 12px;
+  height: 12px;
+  font-size: 8px;
+}
+
+.zeps-logo-wrapper.large .zeps-check {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+}
+
+.zeps-logo-wrapper.xlarge .zeps-check {
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+}
+
+/* Texto da logo */
+.zeps-text {
+  text-align: center;
+}
+
+.zeps-text h1 {
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #FF1B6D 0%, #FF9945 25%, #FFD700 50%, #00CED1 75%, #4169E1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.zeps-text.small h1 {
+  font-size: 14px;
+}
+
+.zeps-text.medium h1 {
+  font-size: 18px;
+}
+
+.zeps-text.large h1 {
+  font-size: 24px;
+}
+
+.zeps-text.xlarge h1 {
+  font-size: 32px;
+}
+
+/* Animação opcional */
+@keyframes zepsFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.zeps-logo-wrapper.animated .zeps-logo-box {
+  animation: zepsFloat 2s ease-in-out infinite;
+}
