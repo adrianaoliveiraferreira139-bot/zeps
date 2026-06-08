@@ -40,21 +40,39 @@ function Login({ onLogin, onGoToRegister }) {
     setIsLoading(true)
 
     try {
-      const response = await fetch(`${API_BASE}/api/auth/login`, {
+      const loginUrl = `${API_BASE}/api/auth/login`
+      console.log('🔐 Tentando login em:', loginUrl)
+      console.log('📧 Email:', formData.email)
+      
+      const response = await fetch(loginUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       })
 
+      console.log('📡 Resposta recebida - Status:', response.status, 'StatusText:', response.statusText)
+      
       const data = await parseApiResponse(response)
+      console.log('📦 Dados parseados:', data)
+      
       if (!response.ok) {
-        throw new Error(data.message || data.error || response.statusText || 'Erro ao fazer login')
+        const errorMsg = data.message || data.error || response.statusText || 'Erro desconhecido'
+        console.error('❌ Erro no login:', errorMsg)
+        throw new Error(errorMsg)
       }
 
+      if (!data.token) {
+        console.error('❌ Token não retornado pela API')
+        throw new Error('Servidor não retornou token de autenticação')
+      }
+
+      console.log('✅ Login bem-sucedido! Token:', data.token.substring(0, 20) + '...')
       localStorage.setItem('authToken', data.token)
       onLogin(data.user)
     } catch (err) {
-      setApiError(err.message)
+      console.error('🚨 Erro na função de login:', err)
+      const detailedError = err.message || 'Erro ao fazer login. Verifique o console para mais detalhes.'
+      setApiError(detailedError)
     } finally {
       setIsLoading(false)
     }

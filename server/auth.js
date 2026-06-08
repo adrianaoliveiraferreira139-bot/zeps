@@ -137,19 +137,28 @@ export function registerUser(name, email, password, avatar = '👨‍💼', bio 
 
 // Função para login
 export function loginUser(email, password) {
+  console.log('🔐 [auth.js] Iniciando loginUser para:', email);
+  
   const user = db.getUserByEmail(email);
 
   if (!user) {
+    console.error('❌ [auth.js] Usuário não encontrado:', email);
     return { success: false, message: 'Email não encontrado' };
   }
 
+  console.log('✅ [auth.js] Usuário encontrado:', user.name);
+
   // Verificar senha (em produção, comparar hash)
   if (user.password !== password) {
+    console.error('❌ [auth.js] Senha incorreta para usuário:', email);
     return { success: false, message: 'Senha incorreta' };
   }
 
+  console.log('✅ [auth.js] Senha correta!');
+
   // Gerar token JWT
   const token = generateToken(user);
+  console.log('✅ [auth.js] Token gerado:', token.substring(0, 30) + '...');
 
   return { success: true, user: sanitizeUser(user), token };
 }

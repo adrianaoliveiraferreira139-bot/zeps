@@ -54,7 +54,19 @@ class Database {
   // Usuários
   getUserByEmail(email) {
     const db = this.readDatabase();
-    return db.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    console.log(`📊 [DB] Procurando email: "${email}" entre ${db.users.length} usuários`);
+    const user = db.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    if (user) {
+      console.log(`✅ [DB] Usuário encontrado:`, user.name);
+    } else {
+      console.log(`❌ [DB] Usuário NÃO encontrado para email: ${email}`);
+      if (db.users.length > 0) {
+        console.log(`📋 [DB] Usuários cadastrados: ${db.users.map(u => u.email).join(', ')}`);
+      } else {
+        console.log(`⚠️  [DB] Nenhum usuário cadastrado no banco!`);
+      }
+    }
+    return user;
   }
 
   getUserById(id) {

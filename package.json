@@ -2,10 +2,11 @@
   "name": "backend-zeps",
   "version": "1.0.0",
   "description": "API do Zeps",
-  "main": "server.js",
+  "main": "server/index.js",
   "type": "module",
   "scripts": {
-    "start": "node server.js",
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
     "build": "cd client && npm install && npm run build",
     "vercel-build": "cd client && npm install && npm run build"
   },

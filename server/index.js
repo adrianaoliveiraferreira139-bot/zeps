@@ -192,19 +192,28 @@ app.post('/api/auth/register', (req, res) => {
 app.post('/api/auth/login', (req, res) => {
   const { email, password } = req.body;
   
+  console.log('\n🔐 === LOGIN REQUEST === ');
+  console.log('📧 Email recebido:', email);
+  console.log('🔑 Senha recebida:', password ? '✓ (mascarada)' : '✗ (vazia)');
+  console.log('📍 IP do cliente:', req.ip);
+  
   if (!email || !password) {
+    console.error('❌ Email ou senha ausente');
     return res.status(400).json({ message: 'Email e senha são obrigatórios' });
   }
 
   const result = loginUser(email, password);
+  console.log('📤 Resultado do login:', result.success ? '✅ Sucesso' : '❌ Falhou', '-', result.message);
   
   if (result.success) {
+    console.log('✅ Retornando token para usuário:', result.user?.name);
     return res.status(200).json({ 
       user: result.user,
       token: result.token 
     });
   }
   
+  console.error('❌ Login falhou:', result.message);
   return res.status(401).json({ message: result.message });
 });
 

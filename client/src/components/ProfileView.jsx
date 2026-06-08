@@ -16,6 +16,8 @@ export default function ProfileView({ user, viewer, onBack, onLogout, onUpdateUs
   })
   const [saveMessage, setSaveMessage] = useState('')
   const [storeError, setStoreError] = useState('')
+  const [photoUploading, setPhotoUploading] = useState(false)
+  const [photoError, setPhotoError] = useState('')
 
   useEffect(() => {
     setDraftUser({ ...user })
@@ -49,17 +51,44 @@ export default function ProfileView({ user, viewer, onBack, onLogout, onUpdateUs
     const file = e.target.files[0]
     if (!file) return
 
+    // Validar tipo de arquivo
+    if (!file.type.startsWith('image/')) {
+      setPhotoError('❌ Selecione apenas imagens (JPG, PNG, GIF, etc.)')
+      setTimeout(() => setPhotoError(''), 3000)
+      return
+    }
+
+    // Validar tamanho (máximo 5MB)
+    const MAX_SIZE = 5 * 1024 * 1024
+    if (file.size > MAX_SIZE) {
+      setPhotoError('❌ Arquivo muito grande. Máximo 5MB.')
+      setTimeout(() => setPhotoError(''), 3000)
+      return
+    }
+
+    setPhotoUploading(true)
+    setPhotoError('')
+
     const reader = new FileReader()
     reader.onload = () => {
       const imageData = reader.result
       setDraftUser(prev => ({ ...prev, photoUrl: imageData, photo: imageData }))
+      setPhotoUploading(false)
+      setSaveMessage('✅ Foto selecionada! Clique em "Salvar alterações" para confirmar.')
+      setTimeout(() => setSaveMessage(''), 3000)
+      console.log('📷 Foto de perfil selecionada - tamanho:', (file.size / 1024).toFixed(2) + 'KB')
+    }
+    reader.onerror = () => {
+      setPhotoError('❌ Erro ao ler o arquivo. Tente novamente.')
+      setPhotoUploading(false)
+      setTimeout(() => setPhotoError(''), 3000)
     }
     reader.readAsDataURL(file)
   }
 
   const saveProfile = async () => {
     if (!user?.id) {
-      setSaveMessage('Não foi possível identificar o usuário.')
+      setSaveMessage('❌ Não foi possível identificar o usuário.')
       return
     }
 
@@ -67,6 +96,11 @@ export default function ProfileView({ user, viewer, onBack, onLogout, onUpdateUs
       ...draftUser,
       businessProducts: products,
       stats: { ...stats, products: products.length }
+    }
+
+    // Log de upload de foto
+    if (draftUser.photoUrl && draftUser.photoUrl !== user.photoUrl && draftUser.photoUrl !== user.photo) {
+      console.log('📤 Salvando foto de perfil...')
     }
 
     try {
@@ -82,13 +116,20 @@ export default function ProfileView({ user, viewer, onBack, onLogout, onUpdateUs
       }
 
       const updatedUser = data.user || data
+      
+      // Log de sucesso
+      if (draftUser.photoUrl && draftUser.photoUrl !== user.photoUrl) {
+        console.log('✅ Foto de perfil salva com sucesso!')
+      }
+      
       onUpdateUser?.(updatedUser)
       localStorage.setItem('currentUser', JSON.stringify(updatedUser))
-      setSaveMessage('Perfil salvo com sucesso')
+      setSaveMessage('✅ Perfil salvo com sucesso')
       setTimeout(() => setSaveMessage(''), 2500)
       setIsEditing(false)
     } catch (err) {
-      setSaveMessage(err.message || 'Erro ao salvar perfil')
+      console.error('❌ Erro ao salvar perfil:', err.message)
+      setSaveMessage('❌ ' + (err.message || 'Erro ao salvar perfil'))
       setTimeout(() => setSaveMessage(''), 3000)
     }
   }
@@ -196,10 +237,27 @@ export default function ProfileView({ user, viewer, onBack, onLogout, onUpdateUs
 
           {isOwner && (
             <div className="avatar-upload">
-              <label className="avatar-upload-btn">
-                Alterar foto
-                <input type="file" accept="image/*" capture="user" onChange={handlePhotoUpload} />
+              <label className="avatar-upload-btn" title="Clique para escolher uma foto">
+                {photoUploading ? (
+                  <>⏳ Processando...</>
+                ) : draftUser.photoUrl && draftUser.photoUrl !== user?.photoUrl && draftUser.photoUrl !== user?.photo ? (
+                  <>✅ Foto selecionada</>
+                ) : (
+                  <>📷 Alterar foto</>
+                )}
+                <input 
+                  type="file" 
+                  accept="image/*" 
+                  capture="user" 
+                  onChange={handlePhotoUpload}
+                  disabled={photoUploading}
+                />
               </label>
+              {photoError && (
+                <div className="photo-error-message">
+                  {photoError}
+                </div>
+              )}
             </div>
           )}
         </div>

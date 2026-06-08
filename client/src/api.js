@@ -1,5 +1,39 @@
-export const API_BASE = import.meta.env.VITE_API_URL ||
-  (import.meta.env.MODE === 'development' ? 'http://localhost:3001' : window.location.origin)
+// Determine the API base URL based on environment
+let API_BASE_URL;
+
+// Check if VITE_API_URL is explicitly set
+if (import.meta.env.VITE_API_URL) {
+  API_BASE_URL = import.meta.env.VITE_API_URL;
+} 
+// Development mode
+else if (import.meta.env.MODE === 'development') {
+  API_BASE_URL = 'http://localhost:3001';
+}
+// Production mode - require explicit VITE_API_URL or warn
+else {
+  // For production, we need an explicit API URL
+  // If not provided, try common deployment URLs
+  const hostname = window.location.hostname;
+  
+  if (hostname === 'zeps.netlify.app') {
+    // You must configure VITE_API_URL in Netlify environment variables
+    // For now, fallback to localhost (won't work from browser)
+    API_BASE_URL = 'http://localhost:3001';
+    console.warn('⚠️ VITE_API_URL not configured! Using localhost fallback.');
+  } else {
+    API_BASE_URL = 'http://localhost:3001';
+  }
+}
+
+export const API_BASE = API_BASE_URL;
+
+console.log('🔧 API_BASE configurada para:', API_BASE);
+console.log('📱 Modo:', import.meta.env.MODE);
+console.log('🌍 Origin:', window.location.origin);
+console.log('🌐 Hostname:', window.location.hostname);
+if (import.meta.env.VITE_API_URL) {
+  console.log('✅ VITE_API_URL definida:', import.meta.env.VITE_API_URL);
+}
 
 export async function parseApiResponse(response) {
   const text = await response.text()
@@ -9,15 +43,19 @@ export async function parseApiResponse(response) {
 
   const trimmedText = text.trim()
   if (trimmedText.startsWith('<!DOCTYPE') || trimmedText.startsWith('<html')) {
+    console.error('❌ Servidor retornou HTML em vez de JSON:', trimmedText.substring(0, 100))
     return {
-      message: 'Resposta HTML inesperada do servidor. Verifique a URL da API e se o backend está ativo.',
-      html: trimmedText
+      message: 'Servidor retornou HTML. Backend pode estar fora do ar ou rota não existe.',
+      html: trimmedText,
+      status: response.status,
+      statusText: response.statusText
     }
   }
 
   try {
     return JSON.parse(text)
-  } catch {
-    return { message: text }
+  } catch (err) {
+    console.error('❌ Erro ao fazer parse JSON:', err.message, 'Texto:', trimmedText.substring(0, 200))
+    return { message: `Resposta inválida: ${text}`, error: true }
   }
 }
