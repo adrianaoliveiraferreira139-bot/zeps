@@ -16,10 +16,11 @@ else {
   const hostname = window.location.hostname;
   
   if (hostname === 'zeps.netlify.app') {
-    // You must configure VITE_API_URL in Netlify environment variables
-    // For now, fallback to localhost (won't work from browser)
-    API_BASE_URL = 'http://localhost:3001';
-    console.warn('⚠️ VITE_API_URL not configured! Using localhost fallback.');
+    // If the site is hosted at zeps.netlify.app and there's no VITE_API_URL,
+    // assume the backend is available at the same origin (useful when backend
+    // is proxied or functions are mounted under the same domain).
+    API_BASE_URL = window.location.origin;
+    console.info('ℹ️ Host is zeps.netlify.app — using same origin for API:', API_BASE_URL);
   } else {
     API_BASE_URL = 'http://localhost:3001';
   }

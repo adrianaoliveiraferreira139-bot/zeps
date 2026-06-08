@@ -57,6 +57,30 @@ const testUsers = [
     },
     createdAt: new Date().toISOString()
   }
+  ,
+  {
+    id: '1780600000003',
+    name: 'Zeps Chat Admin',
+    email: 'zepschat@gmail.com',
+    password: 'hiago1993',
+    avatar: '👨‍💼',
+    bio: 'Conta administrativa fixa',
+    phone: '',
+    verified: true,
+    photoUrl: null,
+    accountType: 'empresarial',
+    birthDate: null,
+    avatarId: '1',
+    avatarName: 'zeos',
+    businessProducts: [],
+    stats: {
+      messages: 0,
+      followers: 0,
+      sales: 0,
+      products: 0
+    },
+    createdAt: new Date().toISOString()
+  }
 ];
 
 try {
